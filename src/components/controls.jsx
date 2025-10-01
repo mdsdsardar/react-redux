@@ -1,34 +1,49 @@
 import { useRef } from "react";
 import { useDispatch } from "react-redux";
+import { counterActions } from "../store/counter";
+import { privactAction } from "../store/privacy";
 
 const Controls = () => {
   const inputElement = useRef();
   const dispatch = useDispatch();
   const handleIncrement = () => {
-    dispatch({ type: "INCREMENT" });
+    // dispatch({ type: "INCREMENT" });
+    dispatch(counterActions.increment());
   };
   const handleDecrement = () => {
-    dispatch({ type: "DECREMENT" });
+    // dispatch({ type: "DECREMENT" });
+    dispatch(counterActions.decrement());
   };
   const handlePrivacyToggle = () => {
-    dispatch({ type: "PRIVACY_TOGGLE" });
+    // dispatch({ type: "PRIVACY_TOGGLE" });
+    dispatch(privactAction.toggle());
   };
   const handleAdd = () => {
-    dispatch({
-      type: "ADD",
-      payload: {
+    // dispatch({
+    //   type: "ADD",
+    //   payload: {
+    //     num: inputElement.current.value,
+    //   },
+    // });
+    dispatch(
+      counterActions.add({
         num: inputElement.current.value,
-      },
-    });
+      })
+    );
     inputElement.current.value = "";
   };
   const handleSubstract = () => {
-    dispatch({
-      type: "SUBSTRACT",
-      payload: {
+    // dispatch({
+    //   type: "SUBSTRACT",
+    //   payload: {
+    //     num: inputElement.current.value,
+    //   },
+    // });
+    dispatch(
+      counterActions.substract({
         num: inputElement.current.value,
-      },
-    });
+      })
+    );
     inputElement.current.value = "";
   };
   return (
